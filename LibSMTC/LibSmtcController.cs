@@ -1,10 +1,14 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using Windows.Media;
 using Windows.Media.Playback;
 using Windows.Storage;
 using Windows.Storage.Streams;
 
-namespace LibSMTC;
+namespace LibSMTC
+{
 
 /// <summary>
 /// Standalone System Media Transport Controls wrapper for desktop applications.
@@ -80,52 +84,52 @@ public class LibSmtcController : IDisposable
     /// <summary>
     /// Raised when the OS requests playback to start.
     /// </summary>
-    public event EventHandler? PlayRequested;
+    public event EventHandler PlayRequested;
 
     /// <summary>
     /// Raised when the OS requests playback to pause.
     /// </summary>
-    public event EventHandler? PauseRequested;
+    public event EventHandler PauseRequested;
 
     /// <summary>
     /// Raised when the OS requests playback to stop.
     /// </summary>
-    public event EventHandler? StopRequested;
+    public event EventHandler StopRequested;
 
     /// <summary>
     /// Raised when the OS requests moving to the next item.
     /// </summary>
-    public event EventHandler? NextRequested;
+    public event EventHandler NextRequested;
 
     /// <summary>
     /// Raised when the OS requests moving to the previous item.
     /// </summary>
-    public event EventHandler? PreviousRequested;
+    public event EventHandler PreviousRequested;
 
     /// <summary>
     /// Raised when the OS requests fast-forward.
     /// </summary>
-    public event EventHandler? FastForwardRequested;
+    public event EventHandler FastForwardRequested;
 
     /// <summary>
     /// Raised when the OS requests rewind.
     /// </summary>
-    public event EventHandler? RewindRequested;
+    public event EventHandler RewindRequested;
 
     /// <summary>
     /// Raised when the OS requests a new playback position.
     /// </summary>
-    public event EventHandler<SeekRequestedEventArgs>? SeekRequested;
+    public event EventHandler<SeekRequestedEventArgs> SeekRequested;
 
     /// <summary>
     /// Raised when the OS requests a shuffle state change.
     /// </summary>
-    public event EventHandler<ShuffleChangedRequestedEventArgs>? ShuffleChangeRequested;
+    public event EventHandler<ShuffleChangedRequestedEventArgs> ShuffleChangeRequested;
 
     /// <summary>
     /// Raised when the OS requests a repeat mode change.
     /// </summary>
-    public event EventHandler<RepeatModeChangedRequestedEventArgs>? RepeatModeChangeRequested;
+    public event EventHandler<RepeatModeChangedRequestedEventArgs> RepeatModeChangeRequested;
 
     /// <summary>
     /// Updates playback state to Playing.
@@ -221,7 +225,7 @@ public class LibSmtcController : IDisposable
         string albumArtist = "",
         int trackNumber = 0,
         int albumTrackCount = 0,
-        string[]? genres = null)
+        string[] genres = null)
     {
         SetMetadata(new SmtcMetadata
         {
@@ -273,18 +277,20 @@ public class LibSmtcController : IDisposable
             return;
         }
 
-        using var stream = new InMemoryRandomAccessStream();
-        using (var writer = new DataWriter(stream))
+        using (var stream = new InMemoryRandomAccessStream())
         {
-            writer.WriteBytes(imageData);
-            await writer.StoreAsync();
-            await writer.FlushAsync();
-            writer.DetachStream();
-        }
+            using (var writer = new DataWriter(stream))
+            {
+                writer.WriteBytes(imageData);
+                await writer.StoreAsync();
+                await writer.FlushAsync();
+                writer.DetachStream();
+            }
 
-        stream.Seek(0);
-        _updater.Thumbnail = RandomAccessStreamReference.CreateFromStream(stream);
-        _updater.Update();
+            stream.Seek(0);
+            _updater.Thumbnail = RandomAccessStreamReference.CreateFromStream(stream);
+            _updater.Update();
+        }
     }
 
     /// <summary>
@@ -293,9 +299,11 @@ public class LibSmtcController : IDisposable
     /// <param name="stream">Input stream containing image data.</param>
     public async Task SetThumbnailFromStreamAsync(Stream stream)
     {
-        using var ms = new MemoryStream();
-        await stream.CopyToAsync(ms);
-        await SetThumbnailFromBytesAsync(ms.ToArray());
+        using (var ms = new MemoryStream())
+        {
+            await stream.CopyToAsync(ms);
+            await SetThumbnailFromBytesAsync(ms.ToArray());
+        }
     }
 
     /// <summary>
@@ -362,7 +370,7 @@ public class LibSmtcController : IDisposable
         _mediaPlayer.Dispose();
     }
 
-    private static void ApplyGenres(IList<string> target, IEnumerable<string>? genres)
+    private static void ApplyGenres(IList<string> target, IEnumerable<string> genres)
     {
         target.Clear();
         if (genres == null)
@@ -418,4 +426,5 @@ public class LibSmtcController : IDisposable
     {
         RepeatModeChangeRequested?.Invoke(this, new RepeatModeChangedRequestedEventArgs(args.RequestedAutoRepeatMode));
     }
+}
 }

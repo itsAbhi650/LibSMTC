@@ -1,10 +1,12 @@
-namespace LibSMTC;
+using System;
 
-/// <summary>
-/// Timeline state sent to System Media Transport Controls.
-/// </summary>
-public class SmtcTimelineInfo
+namespace LibSMTC
 {
+    /// <summary>
+    /// Timeline state sent to System Media Transport Controls.
+    /// </summary>
+    public class SmtcTimelineInfo
+    {
     /// <summary>
     /// Current playback position.
     /// </summary>
@@ -24,4 +26,5 @@ public class SmtcTimelineInfo
     /// Maximum seekable position.
     /// </summary>
     public TimeSpan End { get; set; } = TimeSpan.Zero;
+    }
 }

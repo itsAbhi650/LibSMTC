@@ -1,10 +1,12 @@
-namespace LibSMTC;
+using System;
 
-/// <summary>
-/// Event payload for an OS-initiated shuffle state change request.
-/// </summary>
-public class ShuffleChangedRequestedEventArgs : EventArgs
+namespace LibSMTC
 {
+    /// <summary>
+    /// Event payload for an OS-initiated shuffle state change request.
+    /// </summary>
+    public class ShuffleChangedRequestedEventArgs : EventArgs
+    {
     /// <summary>
     /// Creates a new shuffle change request payload.
     /// </summary>
@@ -18,4 +20,5 @@ public class ShuffleChangedRequestedEventArgs : EventArgs
     /// Requested shuffle state.
     /// </summary>
     public bool ShuffleEnabled { get; }
+    }
 }

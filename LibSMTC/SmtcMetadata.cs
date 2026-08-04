@@ -1,12 +1,13 @@
+using System;
 using Windows.Media;
 
-namespace LibSMTC;
-
-/// <summary>
-/// Metadata model sent from the player to System Media Transport Controls.
-/// </summary>
-public class SmtcMetadata
+namespace LibSMTC
 {
+    /// <summary>
+    /// Metadata model sent from the player to System Media Transport Controls.
+    /// </summary>
+    public class SmtcMetadata
+    {
     /// <summary>
     /// Media type associated with the metadata payload.
     /// </summary>
@@ -54,5 +55,6 @@ public class SmtcMetadata
     /// <summary>
     /// Optional list of genres.
     /// </summary>
-    public string[]? Genres { get; set; }
+    public string[] Genres { get; set; }
+    }
 }

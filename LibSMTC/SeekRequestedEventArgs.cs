@@ -1,10 +1,12 @@
-namespace LibSMTC;
+using System;
 
-/// <summary>
-/// Event payload for an OS-initiated seek request.
-/// </summary>
-public class SeekRequestedEventArgs : EventArgs
+namespace LibSMTC
 {
+    /// <summary>
+    /// Event payload for an OS-initiated seek request.
+    /// </summary>
+    public class SeekRequestedEventArgs : EventArgs
+    {
     /// <summary>
     /// Creates a new seek request payload.
     /// </summary>
@@ -18,4 +20,5 @@ public class SeekRequestedEventArgs : EventArgs
     /// Requested playback position.
     /// </summary>
     public TimeSpan Position { get; }
+    }
 }

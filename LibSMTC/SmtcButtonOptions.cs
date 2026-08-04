@@ -1,10 +1,10 @@
-namespace LibSMTC;
-
-/// <summary>
-/// Per-button enablement options for System Media Transport Controls.
-/// </summary>
-public class SmtcButtonOptions
+namespace LibSMTC
 {
+    /// <summary>
+    /// Per-button enablement options for System Media Transport Controls.
+    /// </summary>
+    public class SmtcButtonOptions
+    {
     /// <summary>
     /// Enables the Play command.
     /// </summary>
@@ -39,4 +39,5 @@ public class SmtcButtonOptions
     /// Enables the Rewind command.
     /// </summary>
     public bool RewindEnabled { get; set; }
+    }
 }
